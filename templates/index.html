@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Snake Water Gun</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🐍 Snake Water Gun 🔫</h1>
+
+<div class="score">
+<div>😊 You: {{ player_score }}</div>
+
+<div>💻 Computer: {{ computer_score }}</div>
+
+</div>
+
+{% if not started %}
+
+<div class="home">
+<h2>Ready to Play?</h2>
+<form action="/play" method="POST">
+
+<button class="start-btn" name="choice" value="snake">
+
+Start Game
+
+</button>
+</form>
+</div>
+
+{% endif %}
+
+{% if started %}
+<div class="buttons">
+<form action="/play" method="POST">
+
+<button name="choice" value="snake">
+
+🐍 Snake
+
+</button>
+<button name="choice" value="water">
+
+💧 Water
+
+</button>
+<button name="choice" value="gun">
+
+🔫 Gun
+
+</button>
+</form>
+
+</div>
+<div class="choices">
+<div class="card">
+
+<h3>You</h3>
+
+<p>{{ player_icon }}</p>
+
+<h4>{{ player_choice.title() }}</h4>
+
+</div>
+<div class="card">
+
+<h3>Computer</h3>
+
+<p>{{ computer_icon }}</p>
+
+<h4>{{ computer_choice.title() }}</h4>
+
+</div>
+</div>
+
+<div class="result {{ color }}">
+
+<h2>{{ result }}</h2>
+</div>
+<div class="again">
+
+<a href="/">Play Again</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
